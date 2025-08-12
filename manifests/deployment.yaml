@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-mirror-controller
+  namespace: image-mirror-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: image-mirror-controller
+  template:
+    metadata:
+      labels:
+        app: image-mirror-controller
+    spec:
+      serviceAccountName: image-mirror-controller
+      containers:
+      - name: controller
+        image: ghcr.io/company/image-mirror-controller:1.0.0
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef:
+            name: image-mirror-config
+        env:
+        - name: RUNDECK_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: rundeck-api
+              key: token
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080

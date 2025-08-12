@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: image-mirror-config
+  namespace: image-mirror-system
+data:
+  ART_REGISTRY_BASE: "artifactory.example.com"
+  ART_V2_BASE: "https://artifactory.example.com/v2"
+  DOCKERHUB_REGISTRY_BASE: "docker.io"
+  RUNDECK_URL: "https://rundeck.internal"
+  RUNDECK_JOB_ID: "00000000-0000-0000-0000-000000000000"
+  MIRROR_ALL_ARCH: "true"
+  ART_REGISTRY_AUTH_HEADER: ""
+  MAX_CONCURRENT_MIRRORS: "3"
+  POLL_INTERVAL_SECONDS: "5"
+  POLL_TIMEOUT_SECONDS: "600"
